@@ -29,52 +29,91 @@ The device posts information and status to:
 
 The flow of communication is a MQTT message to the device and a acknowledgement, followed by a status post. Here is a example flow:
 
-/appliance/1712281825467829030134298f151c4a/subscribe 
 
-header: object
-	from: "/appliance/HaPi/MeRossDriver"
-	messageId: "c6f84153be3df5a265d3d46c6b5425bc"
-	method: "SET"
-	namespace: "Appliance.Control.ToggleX"
-	payloadVersion: 1
-	sign: "e023823e71876a7e74b53ccf787b5b69"
-	timestamp: 1558365723
+**_/appliance/1712281825467829030134298f151c4a/subscribe_**
 
-payload: object
-	togglex: object
-		channel: 1
-		onoff: 1
+_header: object_
+
+	_from: "/appliance/HaPi/MeRossDriver"_
+
+	_messageId: "c6f84153be3df5a265d3d46c6b5425bc"_
+
+	_method: "SET"_
+
+	_namespace: "Appliance.Control.ToggleX"_
+
+	_payloadVersion: 1_
+
+	_sign: "e023823e71876a7e74b53ccf787b5b69"_
+
+	_timestamp: 1558365723_
+
+_payload: object_
+
+	_togglex: object_
+
+		_channel: 1_
+
+		_onoff: 1_
 
 
-/appliance/HaPi/MeRossDriver
+**_/appliance/HaPi/MeRossDriver_**
 
-header: object
-	messageId: "c6f84153be3df5a265d3d46c6b5425bc"
-	namespace: "Appliance.Control.ToggleX"
-	method: "SETACK"
-	payloadVersion: 1
-	from: "/appliance/1712281825467829030134298f151c4a/publish"
-	timestamp: 1558365715
-	timestampMs: 197
-	sign: "2044e9703c7c0a7cdd1340469f855ba8"
+_header: object_
 
-payload: object
-	empty
+	_messageId: "c6f84153be3df5a265d3d46c6b5425bc"_
 
-/appliance/1712281825467829030134298f151c4a/publish
+	_namespace: "Appliance.Control.ToggleX"_
 
-header: object
-	messageId: "25f3c9539e108c9f9368ff866a1780d3"
-	namespace: "Appliance.Control.ToggleX"
-	method: "PUSH"
-	payloadVersion: 1
-	from: "/appliance/1712281825467829030134298f151c4a/publish"
-	timestamp: 1558365715
-	timestampMs: 247
-	sign: "44f0199cf8a9165cbf4846a75f454e5c"
+	_method: "SETACK"_
 
-payload: object
-	togglex: object
-		channel: 1
-		onoff: 1
-		lmTime: 1558365715
+	_payloadVersion: 1_
+
+	_from: "/appliance/1712281825467829030134298f151c4a/publish"_
+
+	_timestamp: 1558365715_
+
+	_timestampMs: 197_
+
+	_sign: "2044e9703c7c0a7cdd1340469f855ba8"_
+
+_payload: object_
+
+	_empty_
+
+
+**_/appliance/1712281825467829030134298f151c4a/publish_**
+
+_header: object_
+
+	_messageId: "25f3c9539e108c9f9368ff866a1780d3"_
+
+	_namespace: "Appliance.Control.ToggleX"_
+
+	_method: "PUSH"_
+
+	_payloadVersion: 1_
+
+	_from: "/appliance/1712281825467829030134298f151c4a/publish"_
+
+	_timestamp: 1558365715_
+
+	_timestampMs: 247_
+
+	_sign: "44f0199cf8a9165cbf4846a75f454e5c"_
+
+
+_payload: object_
+
+	_togglex: object_
+
+		_channel: 1_
+
+		_onoff: 1_
+
+		_lmTime: 1558365715_
+
+
+***
+
+## The connection requirements...
