@@ -117,3 +117,43 @@ _payload: object_
 ***
 
 ## The connection requirements...
+
+The Meross devices require a SSL connection to the MQTT server.  Using Mosquitto the following .conf file sets the Mosquitto broker to use TLS and non TLS for use of Meross devices and other non-TSL devices....
+
+# Place your local configuration in /etc/mosquitto/conf.d/
+#
+# A full description of the configuration file is at
+# /usr/share/doc/mosquitto/examples/mosquitto.conf.example
+
+pid_file /var/run/mosquitto.pid
+bind_address 192.192.XXX.XXX
+per_listener_settings true
+
+port 1883
+persistence true
+persistence_location /var/lib/mosquitto/
+allow_anonymous false
+password_file /etc/mosquitto/p1.txt
+#log_type debug
+connection_messages true
+
+log_dest file /var/log/mosquitto/mosquitto.log
+
+include_dir /etc/mosquitto/conf.d
+
+listener 2001
+#log_type debug
+cafile /etc/mosquitto/certs/m2mqtt_ca.crt
+certfile /etc/mosquitto/certs/m2mqtt_srv.crt
+keyfile /etc/mosquitto/certs/m2mqtt_srv.key
+require_certificate false
+allow_anonymous true
+tls_version tlsv1.1
+
+There are plenty of web based tutorials on how to create CA and Server Certificates....
+
+Once you have proper certificates loaded, you can test communication with
+mosquitto_sub -h 192.168.XXX.XXX -p 2001 -t "/#" --cafile /etc/mosquitto/certs/m2mqtt_ca.crt --tls-version tlsv1.1
+
+If this does not error, it should show any communication from the Meross device....
+If you get a error - the certs are likely your problem and these need to be corrected before the device will communicate properly.
