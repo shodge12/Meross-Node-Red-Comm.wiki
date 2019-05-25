@@ -22,10 +22,10 @@ These items are set via typical http Post methods to the device.
 Assuming the device successfully connects to the local WiFi AND then connects to the local MQTT server, the device will be available to talk MQTT messages.
 
 You talk to the devices on the topic:
-/appliance/<unique device number>/subscribe
+/appliance/(unique device number)/subscribe
 
 The device posts information and status to:
-/appliance/<unique device number>/publish
+/appliance/(unique device number)/publish
 
 The flow of communication is a MQTT message to the device and a acknowledgement, followed by a status post. Here is a example flow:
 
