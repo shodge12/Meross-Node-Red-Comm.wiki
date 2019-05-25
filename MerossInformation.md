@@ -31,31 +31,23 @@ The flow of communication is a MQTT message to the device and a acknowledgement,
 
 
 **_/appliance/1712281825467829030134298f151c4a/subscribe_**
-
-_header: object_
-
-	_from: "/appliance/HaPi/MeRossDriver"_
-
-	_messageId: "c6f84153be3df5a265d3d46c6b5425bc"_
-
-	_method: "SET"_
-
-	_namespace: "Appliance.Control.ToggleX"_
-
-	_payloadVersion: 1_
-
-	_sign: "e023823e71876a7e74b53ccf787b5b69"_
-
-	_timestamp: 1558365723_
-
-_payload: object_
-
-	_togglex: object_
-
-		_channel: 1_
-
-		_onoff: 1_
-
+```sh
+header: object:{
+	from: "/appliance/HaPi/MeRossDriver",
+	messageId: "c6f84153be3df5a265d3d46c6b5425bc",
+	method: "SET",
+	namespace: "Appliance.Control.ToggleX",
+	payloadVersion: 1,
+	sign: "e023823e71876a7e74b53ccf787b5b69",
+	timestamp: 1558365723
+    },
+payload: object:{
+	togglex: object: {
+		channel: 1,
+		onoff: 1
+		}
+	}
+```
 
 **_/appliance/HaPi/MeRossDriver_**
 
