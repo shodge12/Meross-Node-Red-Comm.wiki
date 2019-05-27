@@ -33,20 +33,20 @@ The flow of communication is a MQTT message to the device and a acknowledgement,
 ```sh
 {
     header:{
-	        from: "/appliance/HaPi/MeRossDriver",
-	        messageId: "c6f84153be3df5a265d3d46c6b5425bc",
-	        method: "SET",
-	        namespace: "Appliance.Control.ToggleX",
-	        payloadVersion: 1,
-	        sign: "e023823e71876a7e74b53ccf787b5b69",
-	        timestamp: 1558365723
+	  from: "/appliance/HaPi/MeRossDriver",
+	  messageId: "c6f84153be3df5a265d3d46c6b5425bc",
+	  method: "SET",
+	  namespace: "Appliance.Control.ToggleX",
+	  payloadVersion: 1,
+	  sign: "e023823e71876a7e74b53ccf787b5b69",
+	  timestamp: 1558365723
             },
     payload:{
-	        togglex:{
-		            channel: 1,
-		            onoff: 1
-		            }
-	        }
+	     togglex:{
+		      channel: 1,
+		      onoff: 1
+		      }
+	     }
 }
 ```
 
