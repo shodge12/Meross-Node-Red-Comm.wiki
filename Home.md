@@ -8,7 +8,7 @@
 
 3	[Node Red Driver](NodeRedDriver)
 
-4	Setup
+4	[Setup](Setup)
 
 5	Operation
 
