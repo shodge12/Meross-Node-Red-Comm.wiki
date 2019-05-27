@@ -16,7 +16,7 @@ Each Meross device can have multiple controls.  For simplicity, I have limited t
 This is a actual topic to send commands to a Meross Device [assume channel 0 (single item)]
 /appliance/1712281825467829030134298f1**51c4a**/publish
 
-The equilivilant driver topic to send to would be
+The equivalent driver topic to send to would be
 /cmnd/51c4a00/POWER
 
 ### Topics
@@ -28,7 +28,7 @@ Status is returned from the devices on:
 /stat/<DrivverID>/POWER [Status from devices on or off]
 /stat/<DrivverID>/DIM [Status from devices - dim level]
 
-### Topic Payloads
+### Topic Payloads - Commands
 
 **POWER**
 The Power topic has only one argument "onoff".  Here is a example:
@@ -36,7 +36,15 @@ The Power topic has only one argument "onoff".  Here is a example:
 /cmnd/51c4a01/POWER {"onoff":1}
 
 **Dim**
-The Dim topic has only one arguement "dim".  Here is a example:
+The Dim topic has only one argument "dim".  Here is a example:
 
 /cmnd/9679100/DIM {"dim":29}
 
+### Topic Payloads - Status
+Status is returned in same way except an additional field is added "device" which is set to the DriverID. Here are a couple examples:
+
+/stat/51c4a01/POWER {"device":"51c4a01","onoff":1}
+/stat/9679100/DIM {"device":"9679100","dim":29}
+
+### Special Dim Handling...
+The driver is specifically written to interface to Homeseer.  The Meross dimmer device (specifically the MSS560) will turn on the lamp attached and then set it to a specific dim level through a 'ToggleX' and a 'Light' commands / status.  Homeseer likes to deal with only DIM command / status messages for a dimmable device.  This driver bridges this gap.  It will interpenetrate "dim":0 to a "onoff":0 and "dim":100 to a "onoff":1.  The dim 1-99 are passed through directly as a 'Light' command.
