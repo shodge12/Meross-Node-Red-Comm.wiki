@@ -29,82 +29,68 @@ The device posts information and status to:
 
 The flow of communication is a MQTT message to the device and a acknowledgement, followed by a status post. Here is a example flow:
 
-
 **_/appliance/1712281825467829030134298f151c4a/subscribe_**
 ```sh
-header: object:{
-	from: "/appliance/HaPi/MeRossDriver",
-	messageId: "c6f84153be3df5a265d3d46c6b5425bc",
-	method: "SET",
-	namespace: "Appliance.Control.ToggleX",
-	payloadVersion: 1,
-	sign: "e023823e71876a7e74b53ccf787b5b69",
-	timestamp: 1558365723
-    },
-payload: object:{
-	togglex: object: {
-		channel: 1,
-		onoff: 1
-		}
-	}
+{
+    header:{
+	        from: "/appliance/HaPi/MeRossDriver",
+	        messageId: "c6f84153be3df5a265d3d46c6b5425bc",
+	        method: "SET",
+	        namespace: "Appliance.Control.ToggleX",
+	        payloadVersion: 1,
+	        sign: "e023823e71876a7e74b53ccf787b5b69",
+	        timestamp: 1558365723
+            },
+    payload:{
+	        togglex:{
+		            channel: 1,
+		            onoff: 1
+		            }
+	        }
+}
 ```
 
 **_/appliance/HaPi/MeRossDriver_**
 
-_header: object_
-
-	_messageId: "c6f84153be3df5a265d3d46c6b5425bc"_
-
-	_namespace: "Appliance.Control.ToggleX"_
-
-	_method: "SETACK"_
-
-	_payloadVersion: 1_
-
-	_from: "/appliance/1712281825467829030134298f151c4a/publish"_
-
-	_timestamp: 1558365715_
-
-	_timestampMs: 197_
-
-	_sign: "2044e9703c7c0a7cdd1340469f855ba8"_
-
-_payload: object_
-
-	_empty_
-
+```sh
+{
+    "header":{
+            "messageId":"ead205bb7eb3f3f1e5531ae34156851a",
+            "namespace":"Appliance.Control.ToggleX",
+            "method":"SETACK",
+            "payloadVersion":1,
+            "from":"/appliance/1712281825467829030134298f151c4a/publish",
+            "timestamp":1558923636,
+            "timestampMs":929,
+            "sign":"2a624a3817f0dc34d8077fad4e876748"
+            },
+    "payload":{}
+}
+```
 
 **_/appliance/1712281825467829030134298f151c4a/publish_**
 
-_header: object_
-
-	_messageId: "25f3c9539e108c9f9368ff866a1780d3"_
-
-	_namespace: "Appliance.Control.ToggleX"_
-
-	_method: "PUSH"_
-
-	_payloadVersion: 1_
-
-	_from: "/appliance/1712281825467829030134298f151c4a/publish"_
-
-	_timestamp: 1558365715_
-
-	_timestampMs: 247_
-
-	_sign: "44f0199cf8a9165cbf4846a75f454e5c"_
-
-
-_payload: object_
-
-	_togglex: object_
-
-		_channel: 1_
-
-		_onoff: 1_
-
-		_lmTime: 1558365715_
-
+```sh
+{
+    "header":{
+            "messageId":"7bd9e5894677a4dc16a1ecc29b1c0a90",
+            "namespace":"Appliance.Control.ToggleX",
+            "method":"PUSH",
+            "payloadVersion":1,
+            "from":"/appliance/1712281825467829030134298f151c4a/publish",
+            "timestamp":1558923636,
+            "timestampMs":979,
+            "sign":"9cbee69dd3b6ce34e9098374d46b175f"
+            },
+    "payload":{
+            "togglex":{
+                    "channel":1,
+                    "onoff":1,
+                    "lmTime":1558923636
+                    }
+            }
+}
+```
 
 ***
 
@@ -112,10 +98,11 @@ _payload: object_
 
 The Meross devices require a SSL connection to the MQTT server.  Using Mosquitto the following .conf file sets the Mosquitto broker to use TLS and non TLS for use of Meross devices and other non-TSL devices....
 
-> > > ## Place your local configuration in /etc/mosquitto/conf.d/
-/#
-/# A full description of the configuration file is at
-/# /usr/share/doc/mosquitto/examples/mosquitto.conf.example
+```sh
+# Place your local configuration in /etc/mosquitto/conf.d/
+#
+# A full description of the configuration file is at
+# /usr/share/doc/mosquitto/examples/mosquitto.conf.example
 
 pid_file /var/run/mosquitto.pid
 bind_address 192.192.XXX.XXX
@@ -126,7 +113,7 @@ persistence true
 persistence_location /var/lib/mosquitto/
 allow_anonymous false
 password_file /etc/mosquitto/p1.txt
-/#log_type debug
+#log_type debug
 connection_messages true
 
 log_dest file /var/log/mosquitto/mosquitto.log
@@ -134,18 +121,20 @@ log_dest file /var/log/mosquitto/mosquitto.log
 include_dir /etc/mosquitto/conf.d
 
 listener 2001
-/#log_type debug
+#log_type debug
 cafile /etc/mosquitto/certs/m2mqtt_ca.crt
 certfile /etc/mosquitto/certs/m2mqtt_srv.crt
 keyfile /etc/mosquitto/certs/m2mqtt_srv.key
 require_certificate false
 allow_anonymous true
 tls_version tlsv1.1
+```
 
 There are plenty of web based tutorials on how to create CA and Server Certificates....
 
 Once you have proper certificates loaded, you can test communication with
+```sh
 mosquitto_sub -h 192.168.XXX.XXX -p 2001 -t "/#" --cafile /etc/mosquitto/certs/m2mqtt_ca.crt --tls-version tlsv1.1
-
+```
 If this does not error, it should show any communication from the Meross device....
-If you get a error - the certs are likely your problem and these need to be corrected before the device will communicate properly.
+If you get a error - the certs are likely your problem and these need to be corrected before the device will communicate properly through Mosquitto and this code...
