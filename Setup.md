@@ -48,6 +48,7 @@ It is assumed you know how to cut and paste the flow into your Node-Red environm
 
 1.  The MQTT in and out modules must be locally configured to you local broker.  MQTT IP, Port, User ID, and Password to get a connection which works to your local broker.  If you want to use tls secure connection, then the certificates are also required.  Note my configuration allows both tls and non tls at different broker ports.  If you are connected to the MQTT brokers network, and you have added your credentials - the Node-Red green dot will appear on working MQTT nodes.  There are 4 MQTT nodes in the flow - two inputs on the left and two outputs on the right.  ***Do not change the topics in the MQTT nodes...***
 2.  Configuration of the flow parameters is done through the 'Meross System Parameters...' node.  Note: These parameters aree used during the pairing of the Meross node. Open this up to expose the following configuration parameters:
+
 a.  Wireless_SSID - This is the SSID of your local wireless network.  This is used during the pairing of the Meross node.
 b. Wireless_Network_Password - This is the password for your local wireless network. 
 c. key - This is a unique to your network private key between you and your Meross devices.  Note - this same key will be used for all your Meross devices.  You may set this to something simple such as 1.
