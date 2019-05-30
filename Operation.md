@@ -41,3 +41,39 @@ ids:
 After you get the driver to create this array by listening to your Meross Devices, you are ready to sent some test commands...
 
 ***Step 4 - Send Test Commands to the device***
+There are two different areas of the flow which have been set up to allow experimental sending of commands to Meross devices.  On the left side of the flow, the 4th input node down is named '(Test) Device On'. This node and the following input nodes (in a downward direction), are used to send test messages to Meross devices through the main Meross command section.  These input nodes are prewired to send onoff, dim, and device info commands.  Note that this section is the RAW Meross command generation, so FULL uniqueIDs and Meross standard topics are required for inputs.  Lets look at what is required for all three types of commands...  
+```
+Note the following narrative alters several input nodes to specific parameters tied to your devices.  These changes in no way will affect the operation of the overall generic driver and are merely for educational / troubleshooting value.  The values changed need NOT be changed back to there original configuration.
+```
+
+1. 'onoff' If you examine the contents of the '(Test) Device On' node you will find the payload defined as the following:
+    ```
+    {
+        "topic": "\appliance\(32 character unique ID)\subscribe",
+        "channel": "0,"
+        "onoff": "1"
+    }
+    ```
+    Obviouslly, the 32 character unique ID must be one from your target devices.  This can come from watching the debug node 'Watch Meross' as you manually turn it on and off.  Channel is typically '0' unless your Meross device has multiple controls.  For example channel 0-5 is valid for the MSS425 power strip [0 controls outputs 1-5 together, 1-3 is the AC power Outputs, and 4-5 are the USB outputs]. Once the unique ID is set to your device and the channel is set, a click on the input node should cause a generation of a full Meross message to turn you device on.  Again, this presupposes you have your device paired on your local net and to your local MQTT broker.
+    The Next 2 input nodes are configured in the same fashion.  Properly configured you can toggle a device on and off with these input nodes.
+    
+2. "lumanance" If you examine the contents of the "(Test) Set Lumanance Level 10" node you will find the payload defined as following:
+    ```
+    {
+        "topic": "\appliance\(32 character unique ID)\subscribe",
+        "channel": "0,"
+        "lumanance": "10"
+    }
+    ```
+    As previously noted, the 32 character unique ID must be one from your target devices and the channel must be for the Meross output in question - typically 0.  "lumanance" is the dim value for the device (0-100).  Note the device must support this - i.e. sending a lumanance command to a strickly onoff device will likely result in a ACK error from the device which are NOT handled.  Again, by changing the lumanance input nodes to your dimmable device you should be able to send dim commands simply by clicking on the input node.
+    
+3.  "Device Info" If you examine the contents of the "Get Device Info..." node you will find the payload defined as following:
+    ```
+    {
+        "topic": "\appliance\(32 character unique ID)\subscribe",
+        "channel": "0,"
+    }
+    ```
+     As previously noted, the 32 character unique ID must be one from your target devices and the channel must be for the Meross output in question - typically 0. Here this generic information is supplied with specific directives to the Meross device to pull lots of internal information.  This data is not used by the driver, but may be of use to the user.  The driver does not offer a way to query this info, except in this manual mode through the inout node click.  Adding this function to the driver would be an insignificant task, although parsing the data would be 'difficult'.
+
+***Step 5 - Send Test Commands to the device via the Homeseer 'simple' driver***
