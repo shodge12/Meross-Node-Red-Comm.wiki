@@ -102,3 +102,37 @@ Opening the input node "(Test) MQTT CMD Device ON" and examining the payload, yo
 As discussed in step #3, the shortID is the least significant 5 digits of the 32 character long ID, the number "0" and the channel number (single digit) all concatenated together.  Section #3 shows examples of longIDs and shortIDs.  The idea of of this payload is to simulate a MQTT packett comming into the driver at the topic specified with the payload as listed.  Simple eh?
 
 You can easily see how to take the next node and set it up with the same shortID you used with the payload "onoff" set to "0".  Then testing the nodes by clicking the input node.
+
+The dim command is similar, here is an example from the "(Test) MQTT CMD Level 10...":
+```
+{
+    "topic": "\cmnd\(7 character shortID)\DIM",
+    Payload: {
+              "dim": "10"
+            }
+}
+```
+
+**Status updates to Homeseer...**
+
+All outputs from the Meross devices in the form of "Push" status packetts are translated into the reduced packets and topics to Homeseer.  The topics are as follows:
+```
+\stat\(7 character shortID)\POWER
+\stat\(7 character shortID)\dim
+```
+
+payload packets for POWER:
+```
+Payload: {
+          "device": "(7 character shortID)",
+          "onof": "1"
+        }
+```
+
+payload packets for DIM:
+```
+Payload: {
+          "device": "(7 character shortID)",
+          "dim": "10"
+        }
+```
