@@ -12,6 +12,6 @@
 
 5	[Operation](Operation)
 
-6	Implementation Walk-through
+6	[Implementation Code Walk](Implementation Code Walk)
 
-7	Branch History
+7	[Branch History](Branch History)
