@@ -1,7 +1,5 @@
 ## Meross Driver Flow Operation
 
-This is a tes!
-
 Before starting, you have already configured your MQTT broker for tls operation, loaded the flow into Node-Red, configured the MQTT nodes in the flow to your MQTT server, and set up the configuration parameters as shown in the setup page.
 
 ### Meross Pairing Mode
@@ -87,3 +85,20 @@ The values changed need NOT be changed back to there original configuration.
      As previously noted, the 32 character unique ID must be one from your target devices and the channel must be for the Meross output in question - typically 0. Here this generic information is supplied with specific directives to the Meross device to pull lots of internal information.  This data is not used by the driver, but may be of use to the user.  The driver does not offer a way to query this info, except in this manual mode through the inout node click.  Adding this function to the driver would be an insignificant task, although parsing the data would be 'difficult'.
 
 **Step 5 - Send Test Commands to the device via the Homeseer 'simple' driver**
+
+In step #4, we sent commands to the Meross Device in its native mode.  Specifically, this involved knowing the full subscribe topic of the device including it's unique 32 character ID and it's channel id.  In this step we will use input nodes to simulate the reduced overhead of the Homeseer driver to the Meross devices.
+
+About 2/3 of the way down the page on the left side, you will find another series of input nodes starting with "(Test) MQTT CMD Device ON".  This section will guide you in building a couple of these input nodes to turn on / off and dim devices.  Lastly we will have a brief discussion on the simplfied responses sent back to Homeseer which completes the driver.
+
+Opening the input node "(Test) MQTT CMD Device ON" and examining the payload, you see the simplest driver playload yet:
+```
+{
+    "topic": "\cmnd\(7 character shortID)\POWER",
+    Payload: {
+              "onoff": "1"
+            }
+}
+```
+As discussed in step #3, the shortID is the least significant 5 digits of the 32 character long ID, the number "0" and the channel number (single digit) all concatenated together.  Section #3 shows examples of longIDs and shortIDs.  The idea of of this payload is to simulate a MQTT packett comming into the driver at the topic specified with the payload as listed.  Simple eh?
+
+You can easily see how to take the next node and set it up with the same shortID you used with the payload "onoff" set to "0".  Then testing the nodes by clicking the input node.
