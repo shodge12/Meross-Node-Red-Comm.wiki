@@ -1,4 +1,4 @@
-#Implementation Code Walk
+# Implementation Code Walk
 
 The code walk is broken up across 6 major sections:
 1. Initialization ([Top most row of nodes])
