@@ -16,6 +16,7 @@ MQTT Port
 Security Key
 Local WiFi SSID
 Local WiFi Password
+MQTT_Server_From
 ```
 The Local WiFi SSID and Password are obsecured via hash before transmitted to the Meross device.  The last nodes try and read a file saved version of the ids array.  On each modification of the array, a copy of the ids array is saved as a local file to handle power interruptions.
 
