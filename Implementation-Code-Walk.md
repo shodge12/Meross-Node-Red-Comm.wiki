@@ -11,11 +11,11 @@ The code walk is broken up across 6 major sections:
 **1. Initialization**
 The initialization routine starts by firing a packet each time Node-Red starts OR the flow is saved by a 'Deploy'.  This causes the following system parameters to be saved as flow variables:
 ```
-MQTT_Server
+MQTT_Address
 MQTT_Port
-Security_Key
-Local_WiFi_SSID
-Local_WiFi_Password
+key
+Wireless_SSID
+Wireless_Network_Password
 MQTT_Server_From
 ```
 The Local WiFi SSID and Password are obsecured via hash before transmitted to the Meross device.  The last nodes try and read a file saved version of the ids array.  On each modification of the array, a copy of the ids array is saved as a local file to handle power interruptions.
